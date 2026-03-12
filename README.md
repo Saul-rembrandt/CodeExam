@@ -1,5 +1,21 @@
 # 多语言答题系统 - Docker 版
 
+一个开箱即用的在线编程练习平台，支持多语言答题、在线运行与结果反馈。
+通过 Docker 一键启动前后端与执行器，适合本地演示、教学和竞赛原型。
+
+## 项目亮点
+
+- 多语言判题：Go、Python、C++、Java、JavaScript、C#、Ruby、PHP、Rust
+- 前后端分离：Go 后端 + React 前端，WebSocket 实时反馈
+- 一键部署：Docker Compose 编排，启动即用
+- 题库内置：内置不同难度题目，便于快速体验
+
+## 技术栈
+
+- 后端：Go、SQLite、WebSocket
+- 前端：React、Vite
+- 部署：Docker / Docker Compose
+
 ## 快速启动
 
 ```bash
