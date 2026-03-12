@@ -31,9 +31,9 @@ func main() {
 	"python": {
 		Name:       "Python",
 		Extension:  ".py",
-		Compiler:   "python3",
+		Compiler:   "python",
 		CompileCmd: "",
-		RunCmd:     "python3 {{input}}",
+		RunCmd:     "python {{input}}",
 		Template: `n = int(input())
 print(n)
 `,

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Terminal, Code2, CheckCircle, XCircle, Play, Sun, Moon, Send, Keyboard, Award, Timer, HardDrive, LayoutList, Loader2, LogOut, LogIn } from 'lucide-react';
+import { Terminal, Code2, CheckCircle, XCircle, Play, Sun, Moon, Send, Keyboard, Award, Timer, HardDrive, LayoutList, Loader2, LogOut, LogIn, Maximize } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -8,10 +9,11 @@ import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import Editor from '@monaco-editor/react';
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8082/api');
-const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://localhost:8082/ws');
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8081/api');
+const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://localhost:8081/ws');
 
 function App() {
+  const navigate = useNavigate();
   const [isDark, setIsDark] = useState(true);
   const [user, setUser] = useState(null);
   const [authMode, setAuthMode] = useState(null); // null, 'login', 'register'
@@ -353,6 +355,13 @@ function App() {
                 {wsStatus.connected ? 'CONNECTED' : 'DISCONNECTED'}
               </div>
             </div>
+            <button
+              onClick={() => navigate('/fullscreen-code')}
+              className={`p-2 rounded-full transition-colors ${isDark ? 'hover:bg-gray-800' : 'hover:bg-gray-200'}`}
+              title="进入全屏编辑模式"
+            >
+              <Maximize size={20} />
+            </button>
             <button
               onClick={() => setIsDark(!isDark)}
               className={`p-2 rounded-full transition-colors ${isDark ? 'hover:bg-gray-800' : 'hover:bg-gray-200'}`}
