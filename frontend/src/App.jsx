@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import { Terminal, Code2, CheckCircle, XCircle, Play, Sun, Moon, Send, Keyboard, Award, Timer, HardDrive, LayoutList, Loader2, LogOut, LogIn } from 'lucide-react';
+import { Terminal, Code2, CheckCircle, XCircle, Play, Sun, Moon, Send, Keyboard, Award, Timer, HardDrive, LayoutList, Loader2, LogOut, LogIn, Maximize2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import Editor from '@monaco-editor/react';
+import FullScreenCoding from './full_code/FullScreenCoding';
 
 const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8081/api');
 const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://localhost:8081/ws');
@@ -29,6 +30,7 @@ function App() {
   const [testOutput, setTestOutput] = useState('');
   const [editorHeight, setEditorHeight] = useState(400);
   const [wsStatus, setWsStatus] = useState({ connected: false, disconnectCount: 0, lastDisconnectAt: null });
+  const [isFullScreen, setIsFullScreen] = useState(false);
   const wsRef = useRef(null);
 
   useEffect(() => {
@@ -214,7 +216,7 @@ function App() {
     setCode(value);
   };
 
-  const handleEditorDidMount = (editor, monaco) => {
+  const handleEditorDidMount = (editor) => {
     const updateHeight = () => {
       const contentHeight = editor.getContentHeight();
       setEditorHeight(Math.max(400, contentHeight));
@@ -224,6 +226,16 @@ function App() {
   };
 
   const panelClass = isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200';
+
+  // 全屏模式
+  if (isFullScreen && selectedQuestion) {
+    return (
+      <FullScreenCoding 
+        question={selectedQuestion} 
+        onExit={() => setIsFullScreen(false)} 
+      />
+    );
+  }
 
   // Auth screens
   if (!user) {
@@ -472,7 +484,7 @@ function App() {
                 </section>
 
                 <section className="space-y-4 pt-4">
-                  <div className="flex items-center justify-between flex-wrap gap-4">
+                  <div className="flex items-center justify-between">
                     <h3 className="text-lg font-bold flex items-center gap-2 italic">
                       <Terminal size={18} className="text-blue-500" /> 代码编写
                     </h3>
@@ -499,6 +511,13 @@ function App() {
                         className="flex items-center gap-2 px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded text-sm font-black transition-all shadow-lg hover:shadow-blue-500/20 disabled:opacity-50"
                       >
                         {loading ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} 提交运行
+                      </button>
+                      <button
+                        onClick={() => setIsFullScreen(true)}
+                        className="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded text-sm font-bold transition-colors"
+                        title="全屏模式"
+                      >
+                        <Maximize2 size={14} /> 全屏
                       </button>
                     </div>
                   </div>
