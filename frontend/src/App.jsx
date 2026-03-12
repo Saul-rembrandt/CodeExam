@@ -8,8 +8,8 @@ import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import Editor from '@monaco-editor/react';
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8082/api');
-const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://localhost:8082/ws');
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8081/api');
+const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://localhost:8081/ws');
 
 function App() {
   const [isDark, setIsDark] = useState(true);
