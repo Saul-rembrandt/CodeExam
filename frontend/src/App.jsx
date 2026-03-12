@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import { Terminal, Code2, CheckCircle, XCircle, Play, Sun, Moon, Send, Keyboard, Award, Timer, HardDrive, LayoutList, Loader2, LogOut, LogIn } from 'lucide-react';
+import { Terminal, Code2, CheckCircle, XCircle, Play, Sun, Moon, Send, Keyboard, Award, Timer, HardDrive, LayoutList, Loader2, LogOut, LogIn, Maximize2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import Editor from '@monaco-editor/react';
+import { FullCodeEditor } from './full_code';
 
 const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8081/api');
 const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://localhost:8081/ws');
@@ -14,7 +15,7 @@ const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://localhost:8081/ws');
 function App() {
   const [isDark, setIsDark] = useState(true);
   const [user, setUser] = useState(null);
-  const [authMode, setAuthMode] = useState(null); // null, 'login', 'register'
+  const [authMode, setAuthMode] = useState(null);
   const [authForm, setAuthForm] = useState({ username: '', email: '', password: '' });
   const [authError, setAuthError] = useState('');
   
@@ -30,6 +31,7 @@ function App() {
   const [editorHeight, setEditorHeight] = useState(400);
   const [wsStatus, setWsStatus] = useState({ connected: false, disconnectCount: 0, lastDisconnectAt: null });
   const wsRef = useRef(null);
+  const [showFullscreen, setShowFullscreen] = useState(false);
 
   useEffect(() => {
     const savedToken = localStorage.getItem('token');
@@ -171,7 +173,7 @@ function App() {
 
   const handleLanguageChange = (langId) => {
     setSelectedLanguage(langId);
-    const langTemplate = languages.find(l => l.id === langId)?.template || selectedQuestion.template;
+    const langTemplate = languages.find(l => l.id === langId)?.template || selectedQuestion?.template;
     setCode(langTemplate);
   };
 
@@ -225,7 +227,6 @@ function App() {
 
   const panelClass = isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200';
 
-  // Auth screens
   if (!user) {
     return (
       <div className={`fixed inset-0 flex items-center justify-center p-4 transition-colors duration-300 ${isDark ? 'bg-black' : 'bg-gray-100'}`}>
@@ -334,7 +335,91 @@ function App() {
     );
   }
 
-  // Main interface
+  if (showFullscreen) {
+    return (
+      <FullCodeEditor
+        question={selectedQuestion}
+        languages={languages}
+        isDark={isDark}
+        onToggleTheme={(newTheme) => setIsDark(newTheme)}
+        onExit={() => setShowFullscreen(false)}
+        onTest={async ({ code, language, questionId }) => {
+          return new Promise((resolve) => {
+            if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
+              resolve({ output: 'WebSocket not connected', passed: false });
+              return;
+            }
+            setLoading(true);
+            setTestOutput('Initiating test run...');
+            setResult(null);
+            const handler = (event) => {
+              const data = JSON.parse(event.data);
+              if (data.type === 'result') {
+                wsRef.current.removeEventListener('message', handler);
+                setLoading(false);
+                resolve({
+                  output: data.result.output || data.result.message,
+                  passed: data.result.passed,
+                  runtime: data.result.time_used,
+                  memory: data.result.memory_used
+                });
+              } else if (data.type === 'error') {
+                wsRef.current.removeEventListener('message', handler);
+                setLoading(false);
+                resolve({ output: data.content, passed: false });
+              }
+            };
+            wsRef.current.addEventListener('message', handler);
+            wsRef.current.send(JSON.stringify({
+              question_id: questionId,
+              code: code,
+              is_test: true,
+              language: language,
+              user_id: user?.id || 0
+            }));
+          });
+        }}
+        onSubmit={async ({ code, language, questionId }) => {
+          return new Promise((resolve) => {
+            if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
+              resolve({ message: 'WebSocket not connected', passed: false });
+              return;
+            }
+            setLoading(true);
+            setResult(null);
+            const handler = (event) => {
+              const data = JSON.parse(event.data);
+              if (data.type === 'result') {
+                wsRef.current.removeEventListener('message', handler);
+                setLoading(false);
+                resolve({
+                  passed: data.result.passed,
+                  message: data.result.message,
+                  runtime: data.result.time_used,
+                  memory: data.result.memory_used,
+                  score: data.result.score,
+                  totalCases: data.result.total_points
+                });
+              } else if (data.type === 'error') {
+                wsRef.current.removeEventListener('message', handler);
+                setLoading(false);
+                resolve({ message: data.content, passed: false });
+              }
+            };
+            wsRef.current.addEventListener('message', handler);
+            wsRef.current.send(JSON.stringify({
+              question_id: questionId,
+              code: code,
+              is_test: false,
+              language: language,
+              user_id: user?.id || 0
+            }));
+          });
+        }}
+      />
+    );
+  }
+
   return (
     <div className={`fixed inset-0 flex items-center justify-center p-4 transition-colors duration-300 ${isDark ? 'bg-black' : 'bg-gray-100'}`}>
       <div className={`w-3/4 h-[90vh] flex flex-col rounded-2xl overflow-hidden shadow-2xl border ${panelClass}`}>
@@ -358,6 +443,13 @@ function App() {
               className={`p-2 rounded-full transition-colors ${isDark ? 'hover:bg-gray-800' : 'hover:bg-gray-200'}`}
             >
               {isDark ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+            <button
+              onClick={() => setShowFullscreen(true)}
+              className={`flex items-center gap-2 px-3 py-1 rounded text-sm font-bold transition-colors ${isDark ? 'bg-blue-600 hover:bg-blue-500 text-white' : 'bg-blue-500 hover:bg-blue-400 text-white'}`}
+              title="全屏模式"
+            >
+              <Maximize2 size={14} /> 全屏
             </button>
             <button
               onClick={handleLogout}
