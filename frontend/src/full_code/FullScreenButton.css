@@ -1,0 +1,38 @@
+.fullscreen-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background-color: #1890FF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+}
+
+.fullscreen-btn:hover {
+  background-color: #40A9FF;
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.fullscreen-btn:active {
+  transform: translateY(0);
+}
+
+.fullscreen-icon {
+  font-size: 16px;
+}
+
+/* 深色模式适配 */
+.dark-mode .fullscreen-btn {
+  background-color: #177DDC;
+}
+
+.dark-mode .fullscreen-btn:hover {
+  background-color: #40A9FF;
+}
