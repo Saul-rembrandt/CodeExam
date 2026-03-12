@@ -1,0 +1,21 @@
+[
+  {
+    "id": "e1",
+    "title": "简单的加法",
+    "description": "从标准输入读取两个整数 $a$ 和 $b$，输出它们的和。",
+    "input_format": "输入包含两个整数 $a$ 和 $b$。",
+    "output_format": "输出 $a + b$ 的结果。",
+    "constraints": "$-10^9 \\le a, b \\le 10^9$",
+    "time_limit": "1s",
+    "memory_limit": "64MB",
+    "template": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar a, b int\n\tfmt.Scan(&a, &b)\n\tfmt.Println(a + b)\n}",
+    "points": 10,
+    "test_cases": [
+      {"input": "1 1", "output": "2\n", "is_hidden": false},
+      {"input": "10 20", "output": "30\n", "is_hidden": false},
+      {"input": "-5 5", "output": "0\n", "is_hidden": true},
+      {"input": "100 200", "output": "300\n", "is_hidden": true},
+      {"input": "0 0", "output": "0\n", "is_hidden": true}
+    ]
+  }
+]

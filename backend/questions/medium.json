@@ -1,0 +1,21 @@
+[
+  {
+    "id": "m1",
+    "title": "乘法表",
+    "description": "输入一个整数 $n$，输出 $n \\times n$ 乘法表。",
+    "input_format": "输入一个整数 $n$。",
+    "output_format": "按格式输出乘法表。",
+    "constraints": "$1 \\le n \\le 9$",
+    "time_limit": "1s",
+    "memory_limit": "128MB",
+    "template": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\t// 在这里编写代码\n}",
+    "points": 20,
+    "test_cases": [
+      {"input": "1", "output": "1*1=1\n", "is_hidden": false},
+      {"input": "2", "output": "1*1=1\n1*2=2\n2*2=4\n", "is_hidden": false},
+      {"input": "3", "output": "1*1=1\n1*2=2\n1*3=3\n2*2=4\n2*3=6\n3*3=9\n", "is_hidden": true},
+      {"input": "4", "output": "1*1=1\n1*2=2\n1*3=3\n1*4=4\n2*2=4\n2*3=6\n2*4=8\n3*3=9\n3*4=12\n4*4=16\n", "is_hidden": true},
+      {"input": "5", "output": "1*1=1\n1*2=2\n1*3=3\n1*4=4\n1*5=5\n2*2=4\n2*3=6\n2*4=8\n2*5=10\n3*3=9\n3*4=12\n3*5=15\n4*4=16\n4*5=20\n5*5=25\n", "is_hidden": true}
+    ]
+  }
+]

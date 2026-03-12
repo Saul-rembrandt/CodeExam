@@ -1,0 +1,16 @@
+[
+  {
+    "id": "x1",
+    "title": "斐波那契数列第 N 项",
+    "description": "输入一个正整数 N (1<=N<=30)，输出斐波那契数列的第 N 项 (F(1)=1, F(2)=1, F(n)=F(n-1)+F(n-2))。",
+    "template": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\t// 在这里编写代码\n}",
+    "points": 50,
+    "test_cases": [
+      {"input": "1", "output": "1\n", "is_hidden": false},
+      {"input": "2", "output": "1\n", "is_hidden": false},
+      {"input": "3", "output": "2\n", "is_hidden": true},
+      {"input": "5", "output": "5\n", "is_hidden": true},
+      {"input": "10", "output": "55\n", "is_hidden": true}
+    ]
+  }
+]

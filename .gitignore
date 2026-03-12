@@ -1,0 +1,103 @@
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+
+# Build artifacts
+bin/
+build/
+dist/
+*.o
+*.a
+*.so
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.so.*
+*.dylib
+go.sum
+vendor/
+
+# Node/JavaScript
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+package-lock.json
+pnpm-lock.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Environment and Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+.ssh/
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+*.tmp
+
+# OS specific
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Data and backups
+data/
+backup/
+*.bak
+*.backup
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+
+# Project specific
+coding-data/
+*.old
+main_old.go
+App_old.jsx
+
+# Runtime
+pid
+*.pid
+*.seed

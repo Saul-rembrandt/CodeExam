@@ -1,0 +1,65 @@
+# Multi-language executor image for code execution in containers
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install system packages and all supported languages
+RUN apt-get update && apt-get install -y \
+    # Core tools
+    curl \
+    wget \
+    build-essential \
+    git \
+    \
+    # Go
+    golang-go \
+    \
+    # Python
+    python3 \
+    python3-pip \
+    \
+    # C++
+    g++ \
+    gdb \
+    \
+    # Java
+    openjdk-17-jdk \
+    \
+    # Node.js
+    nodejs \
+    npm \
+    \
+    # C#/.NET
+    dotnet-sdk-8.0 \
+    \
+    # Ruby
+    ruby \
+    ruby-dev \
+    \
+    # PHP
+    php-cli \
+    \
+    # Rust
+    rustc \
+    cargo \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user for security
+RUN useradd -m -u 1000 coder && mkdir -p /home/coder/workspace && chown -R coder:coder /home/coder
+
+WORKDIR /home/coder/workspace
+
+USER coder
+
+# Set up Go environment
+ENV GOPATH=/home/coder/go
+ENV PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
+
+# Set up Python virtual environment support
+RUN python3 -m pip install --user --upgrade pip setuptools wheel
+
+# Timeout for execution (install timeout utility)
+RUN echo 'timeout wrapper ready'
+
+ENTRYPOINT ["/bin/bash"]
+CMD ["-c", "echo 'Executor container ready'"]

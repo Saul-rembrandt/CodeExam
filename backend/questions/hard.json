@@ -1,0 +1,16 @@
+[
+  {
+    "id": "h1",
+    "title": "回文串判断",
+    "description": "输入一个字符串（不含空格），判断是否为回文串。如果是输出 'Yes'，否则输出 'No'。",
+    "template": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar s string\n\tfmt.Scan(&s)\n\t// 在这里编写代码\n}",
+    "points": 35,
+    "test_cases": [
+      {"input": "aba", "output": "Yes\n", "is_hidden": false},
+      {"input": "abc", "output": "No\n", "is_hidden": false},
+      {"input": "racecar", "output": "Yes\n", "is_hidden": true},
+      {"input": "a", "output": "Yes\n", "is_hidden": true},
+      {"input": "hello", "output": "No\n", "is_hidden": true}
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # Multi-language executor image
+  executor:
+    image: code-executor:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.executor
+    container_name: code-executor
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - coding-network
+    expose:
+      - "8081"
+    environment:
+      - EXECUTOR_PORT=8081
+
+  # Backend service
+  backend:
+    image: coding-backend:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: coding-backend
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./backend/questions:/app/questions:ro
+      - coding-data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - GO_ENV=production
+      - DATABASE_PATH=/app/data/coding.db
+      - EXECUTOR_IMAGE=code-executor:latest
+      - BACKEND_PORT=8082
+    depends_on:
+      - executor
+    networks:
+      - coding-network
+    restart: unless-stopped
+
+  # Frontend service
+  frontend:
+    image: coding-frontend:latest
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: coding-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8082/api
+      - VITE_WS_URL=ws://localhost:8082/ws
+    depends_on:
+      - backend
+    networks:
+      - coding-network
+    restart: unless-stopped
+
+volumes:
+  coding-data:
+    driver: local
+
+networks:
+  coding-network:
+    driver: bridge
